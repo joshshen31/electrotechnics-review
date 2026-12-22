@@ -14,4 +14,4 @@
 ## 说明
 
 - 入口文件为 `index.html`，图片均引用在线托管地址，无需额外资源目录。
-- 部署方式：`.github/workflows/pages.yml` 在推送到 `main` 后自动发布到 GitHub Pages。
+- 部署方式：仓库设置里 GitHub Pages 直接发布 `main` 分支根目录，推送后自动生效。
