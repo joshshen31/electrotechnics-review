@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电工技术期末复习站</title>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{
+  --ink:#22303c; --sub:#5b6b7a; --paper:#f6f3ec; --card:#fffdf8; --line:#e3ddd0;
+  --blue:#1f6fb2; --blue-bg:#eaf3fb; --red:#c0392b; --red-bg:#fbeeec;
+  --green:#1e7f4f; --green-bg:#eaf6ef; --amber:#a06a10; --amber-bg:#fdf4e0;
+  --purple:#6b4fa0; --purple-bg:#f1ecf9;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; background:var(--paper); color:var(--ink); line-height:1.85; font-size:16px;}
+header.top{position:sticky; top:0; z-index:50; background:#fffdf8f2; backdrop-filter:blur(6px); border-bottom:2px solid var(--line);}
+.top-in{max-width:1080px; margin:0 auto; padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+.logo{font-family:'Noto Serif SC',serif; font-weight:900; font-size:20px; color:var(--blue); white-space:nowrap;}
+.logo small{font-size:12px; color:var(--sub); font-weight:500; margin-left:6px;}
+nav.main{display:flex; gap:4px; flex-wrap:wrap;}
+nav.main a{padding:6px 11px; border-radius:999px; text-decoration:none; color:var(--sub); font-size:14px; font-weight:500; border:1px solid transparent;}
+nav.main a:hover{background:var(--blue-bg); color:var(--blue);}
+nav.main a.on{background:var(--blue); color:#fff;}
+main{max-width:1080px; margin:0 auto; padding:26px 18px 80px;}
+section.view{display:none;}
+section.view.on{display:block; animation:fade .25s ease;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+h1{font-family:'Noto Serif SC',serif; font-size:30px; font-weight:900; margin:6px 0 10px;}
+h2{font-family:'Noto Serif SC',serif; font-size:24px; font-weight:900; margin:0 0 6px; color:var(--ink);}
+h3{font-size:18px; font-weight:700; margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--blue);}
+h4{font-size:16px; font-weight:700; margin:16px 0 8px;}
+p{margin:8px 0;}
+.lead{color:var(--sub); font-size:15px; margin-bottom:18px;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0; box-shadow:0 1px 3px rgba(60,50,30,.06);}
+.grid{display:grid; gap:14px;}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.modcard{display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; transition:.15s;}
+.modcard:hover{border-color:var(--blue); transform:translateY(-2px); box-shadow:0 6px 16px rgba(31,111,178,.12);}
+.modcard .no{display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--blue); border-radius:6px; padding:1px 8px; margin-bottom:6px;}
+.modcard b{display:block; font-size:17px; margin-bottom:4px;}
+.modcard span{display:block; font-size:13px; color:var(--sub); line-height:1.6;}
+.tag{display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px;}
+.tag.b{background:var(--blue-bg); color:var(--blue);}
+.tag.r{background:var(--red-bg); color:var(--red);}
+.tag.g{background:var(--green-bg); color:var(--green);}
+.tag.a{background:var(--amber-bg); color:var(--amber);}
+.tag.p{background:var(--purple-bg); color:var(--purple);}
+.box{border-radius:12px; padding:14px 18px; margin:12px 0; border:1px solid;}
+.box.plain{background:var(--blue-bg); border-color:#cfe3f5;}
+.box.warn{background:var(--red-bg); border-color:#f0d4cf;}
+.box.tip{background:var(--green-bg); border-color:#cfe8da;}
+.box.formula{background:var(--amber-bg); border-color:#eeddb4;}
+.box .bt{font-weight:700; font-size:14px; margin-bottom:6px; display:block;}
+.box.plain .bt{color:var(--blue);} .box.warn .bt{color:var(--red);} .box.tip .bt{color:var(--green);} .box.formula .bt{color:var(--amber);}
+ol.steps{margin:8px 0 8px 22px;} ol.steps li{margin:7px 0;}
+ul.dots{margin:8px 0 8px 22px;} ul.dots li{margin:6px 0;}
+figure.fig{margin:14px 0; text-align:center;}
+figure.fig img{max-width:100%; background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px;}
+figure.fig figcaption{font-size:13px; color:var(--sub); margin-top:6px;}
+figure.fig.small img{max-width:420px;}
+figure.fig.mid img{max-width:640px;}
+table.tb{width:100%; border-collapse:collapse; margin:12px 0; font-size:14.5px; background:#fff;}
+table.tb th,table.tb td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+table.tb th{background:var(--blue-bg); color:var(--blue); font-weight:700;}
+table.tb td span{display:inline;}
+details.ans{margin:10px 0; border:1px dashed #c9c2b2; border-radius:10px; background:#fbf9f3;}
+details.ans summary{cursor:pointer; padding:9px 14px; font-weight:700; color:var(--green); font-size:14.5px; list-style:none;}
+details.ans summary::before{content:"▸ "; }
+details.ans[open] summary::before{content:"▾ ";}
+details.ans .inner{padding:4px 16px 14px; border-top:1px dashed #e0d9c8;}
+.q{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin:16px 0;}
+.q .qn{font-weight:900; color:var(--blue); margin-right:6px;}
+.q .opts{margin:6px 0 6px 4px; font-size:15px;}
+.q .opts span{display:inline-block; margin-right:22px;}
+.ansline{font-weight:700; color:var(--green);}
+.katex{font-size:1.04em;}
+.scan img{width:100%; border:1px solid var(--line); border-radius:8px; margin:10px 0; background:#fff;}
+footer{max-width:1080px; margin:0 auto; padding:20px 18px 40px; color:var(--sub); font-size:13px; border-top:1px solid var(--line);}
+.crumb{font-size:13px; color:var(--sub); margin-bottom:8px;}
+.crumb a{color:var(--blue); text-decoration:none;}
+@media (max-width:640px){ body{font-size:15px;} h1{font-size:24px;} .q .opts span{display:block; margin:2px 0;} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <span class="logo">电工技术·期末复习站<small>章节对齐版 · 第1~4章＋考试附录</small></span>
+    <nav class="main" id="nav">
+      <a href="#home" data-v="home">首页</a>
+      <a href="#ch1" data-v="ch1">第1章 基本模型</a>
+      <a href="#ch2" data-v="ch2">第2章 系统分析</a>
+      <a href="#ch3" data-v="ch3">第3章 正弦交流</a>
+      <a href="#ch4" data-v="ch4">第4章 暂态</a>
+      <a href="#appx" data-v="appx">考试附录</a>
+      <a href="#exam" data-v="exam">复习卷自测</a>
+      <a href="#scan" data-v="scan">原卷扫描</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="view" id="v-home">
+  <h1>按课程章节重建的复习站：第 1~4 章逐节吃透</h1>
+  <p class="lead">本版以课程 App 的章节目录为骨架（第 1 章基本模型与等效分析、第 2 章复杂电路系统化分析、第 3 章正弦交流、第 4 章一阶暂态），每一节 = 通俗理解 + 公式 + 解题套路 + 例题分步 + 易错点；截图章节之外但官方复习卷必考的内容（三相、变压器、电机、控制与安全）收进「考试附录」，不混进主体。「复习卷自测」「原卷扫描」保持逐题对照。</p>
+  <div class="card">
+    <h4 style="margin-top:0">考试信息（原卷第 1 页）</h4>
+    <p><span class="tag b">闭卷笔试</span><span class="tag b">80 分钟</span><span class="tag b">教材第 1~7 章</span></p>
+    <table class="tb">
+      <tr><th><span>题型</span></th><th><span>一 选择</span></th><th><span>二 判断</span></th><th><span>三 填空</span></th><th><span>四 计算</span></th><th><span>五 实验</span></th><th><span>六 分析设计</span></th></tr>
+      <tr><td><span>分值</span></td><td><span>16（8×2）</span></td><td><span>14（7×2）</span></td><td><span>20（10空×2）</span></td><td><span>32（4×8）</span></td><td><span>10（4+6）</span></td><td><span>8</span></td></tr>
+    </table>
+    <p style="font-size:14px;color:var(--sub)">拿分优先级：填空+判断+选择共 50 分全是套路题，先保；计算 32 分里叠加、三要素、三相各 8 分是固定流程；实验与设计 18 分靠记接线规则。</p>
+  </div>
+  <h3>章节 ↔ 网站 ↔ 考卷对照</h3>
+  <div class="card" style="overflow-x:auto">
+  <table class="tb">
+    <tr><th><span>课程章节</span></th><th><span>本站视图</span></th><th><span>对应考卷题</span></th></tr>
+    <tr><td><span>1 电路的基本模型与等效分析（1.1~1.5）</span></td><td><span><a href="#ch1">第 1 章</a></span></td><td><span>选择 1、2，判断 1、2，实验 1</span></td></tr>
+    <tr><td><span>2 复杂电路的系统化分析方法（2.1~2.3）</span></td><td><span><a href="#ch2">第 2 章</a></span></td><td><span>计算 1＋补充 4</span></td></tr>
+    <tr><td><span>3 正弦交流电路（3.1~3.8）</span></td><td><span><a href="#ch3">第 3 章</a></span></td><td><span>填空 1＋补充 1，计算 2，实验 2</span></td></tr>
+    <tr><td><span>4 一阶线性电路的暂态分析（4.1~4.5）</span></td><td><span><a href="#ch4">第 4 章</a></span></td><td><span>填空 2＋补充 2，计算 4，判断 4</span></td></tr>
+    <tr><td><span>截图未含、但复习卷必考</span></td><td><span><a href="#appx">考试附录</a></span></td><td><span>选择 4~8，判断 3、5~7，填空 3、4＋补充 3，计算 3，分析设计</span></td></tr>
+  </table>
+  </div>
+  <div class="grid g3">
+    <a class="modcard" href="#ch1"><span class="no">第 1 章</span><b>基本模型与等效分析</b><span>元件与模型 · 参考方向 · 电源负载判别 · 结构名词 · KCL/KVL · 实验 1</span></a>
+    <a class="modcard" href="#ch2"><span class="no">第 2 章</span><b>复杂电路系统化分析</b><span>支路电流法 · 叠加定理 · 二端网络与等效电源 · 戴维宁</span></a>
+    <a class="modcard" href="#ch3"><span class="no">第 3 章</span><b>正弦交流电路</b><span>三要素 · 相量 · 单一元件 · RLC 串联 · 串并联 · 谐振 · 功率因数 · 实验 2</span></a>
+    <a class="modcard" href="#ch4"><span class="no">第 4 章</span><b>一阶线性电路暂态</b><span>换路定则 · 初始值 · 经典法 · 三种响应 · 三要素法 · 矩形脉冲响应</span></a>
+    <a class="modcard" href="#appx"><span class="no">附录</span><b>考试必考扩展</b><span>三相 · 变压器 · 异步电动机 · 控制电路与安全用电</span></a>
+    <a class="modcard" href="#exam"><span class="no">自测</span><b>复习卷逐题练</b><span>26 个小题全部重排，先做再点开答案与解析</span></a>
+    <a class="modcard" href="#scan"><span class="no">对照</span><b>原卷与答案扫描</b><span>试卷 6 页 + 官方参考答案 3 页，逐页可查</span></a>
+  </div>
+  <h3>公式速查表（考前 10 分钟过一遍）</h3>
+  <div class="card" style="overflow-x:auto">
+  <table class="tb">
+    <tr><th><span>场景</span></th><th><span>公式</span></th><th><span>一句话提醒</span></th></tr>
+    <tr><td><span>欧姆定律 / 功率</span></td><td><span>\(U=IR\)，\(P=UI=I^2R=U^2/R\)</span></td><td><span>关联方向下 P&gt;0 吸收（负载），P&lt;0 发出（电源）</span></td></tr>
+    <tr><td><span>基尔霍夫</span></td><td><span>\(\sum I=0\)（节点），\(\sum U=0\)（回路）</span></td><td><span>先标参考方向再列方程</span></td></tr>
+    <tr><td><span>电源等效变换</span></td><td><span>\(I_S=U_S/R\)（串 R ↔ 并 R）</span></td><td><span>只对外等效，内部功率不等效</span></td></tr>
+    <tr><td><span>戴维宁</span></td><td><span>\(U_{oc}\) 串 \(R_{eq}\)</span></td><td><span>源置零：电压源短路、电流源开路</span></td></tr>
+    <tr><td><span>换路定则</span></td><td><span>\(u_C(0_+)=u_C(0_-)\)，\(i_L(0_+)=i_L(0_-)\)</span></td><td><span>只有这两个量不能突变</span></td></tr>
+    <tr><td><span>三要素法</span></td><td><span>\(f(t)=f(\infty)+[f(0_+)-f(\infty)]e^{-t/\tau}\)</span></td><td><span>初值、稳态值、τ 三个数代进去</span></td></tr>
+    <tr><td><span>时间常数</span></td><td><span>\(\tau=R_{eq}C\) 或 \(\tau=L/R_{eq}\)</span></td><td><span>Req 从储能元件两端看、电源置零</span></td></tr>
+    <tr><td><span>脉冲响应指标</span></td><td><span>\(t_r\approx2.2\tau\)（10%→90%），\(t_d\approx0.69\tau\)（0→50%）</span></td><td><span>τ 翻倍，tr、td 都翻倍</span></td></tr>
+    <tr><td><span>正弦量</span></td><td><span>\(I=I_m/\sqrt2\)，\(\omega=2\pi f\)</span></td><td><span>相量用有效值写</span></td></tr>
+    <tr><td><span>感抗容抗</span></td><td><span>\(X_L=\omega L\)，\(X_C=1/(\omega C)\)</span></td><td><span>L 通直阻交、C 通交隔直</span></td></tr>
+    <tr><td><span>RLC 串联 / 谐振</span></td><td><span>\(Z=R+j(X_L-X_C)\)；谐振 \(\omega_0=1/\sqrt{LC}\)</span></td><td><span>谐振时 Z=R 最小、I 最大、cosφ=1</span></td></tr>
+    <tr><td><span>交流功率</span></td><td><span>\(P=UI\cos\varphi\)，\(Q=UI\sin\varphi\)，\(S=UI\)</span></td><td><span>cosφ 就是功率因数</span></td></tr>
+    <tr><td><span>三相 Y 接 / 功率</span></td><td><span>\(U_l=\sqrt3 U_p\)，\(I_l=I_p\)；\(P=\sqrt3 U_l I_l\cos\varphi\)</span></td><td><span>△接反过来；φ 是相电压相电流夹角</span></td></tr>
+    <tr><td><span>变压器 / 电机</span></td><td><span>\(K=U_1/U_2\)，\(Z'=K^2Z\)；\(n_0=60f/p\)，\(s=(n_0-n)/n_0\)，\(T_N=9550P_N/n_N\)</span></td><td><span>变阻抗是 K 平方；p 是极对数</span></td></tr>
+  </table>
+  </div>
+  <div class="box tip"><span class="bt">三轮复习法（适合还剩几天）</span>
+    <ul class="dots">
+      <li><b>第一轮</b>：按第 1→4 章逐节读「通俗理解 + 解题套路」，每节只看一道例题，建立流程感；附录只看真题演示。</li>
+      <li><b>第二轮</b>：进「复习卷自测」盖住答案自己做，做错的回对应章节看易错点框。</li>
+      <li><b>第三轮</b>：只背本页公式速查表 + 各章易错点框，考前 10 分钟再过一遍。</li>
+    </ul>
+  </div>
+</section><section class="view" id="v-ch1">
+  <p class="crumb"><a href="#home">首页</a> / 第 1 章</p>
+  <h2>第 1 章 · 电路的基本模型与等效分析</h2>
+  <p class="lead">对应课程 1.1~1.5：元件与模型、参考方向与欧姆定律、电源负载判别、结构名词与基尔霍夫定律、叠加原理仿真实验。卷面：选择 1、2，判断 1、2，实验 1。</p>
+
+  <h3>1.1 电路元件和电路模型</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>实际器件（灯泡、线圈、电池）电磁性质混在一起，没法算。电路模型就是把它们<b>理想化</b>：只保留主要性质，用理想元件表示。灯泡→电阻 R（只耗能）；线圈→电感 L（只存磁场能）；电容器的介质漏电忽略→电容 C（只存电场能）；电池→理想电压源串一个内阻。</p>
+  </div>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>三种无源理想元件：R 耗能 \(P=I^2R\)；L 储磁能 \(W_L=\tfrac12 Li_L^2\)；C 储电能 \(W_C=\tfrac12 Cu_C^2\)。<b>能量不能突变</b>，所以 \(i_L\)、\(u_C\) 不能突变（第 4 章换路定则的根源）。</li>
+      <li>理想电压源：端电压恒定（或给定函数），电流由外电路决定；理想电流源：输出电流恒定，端电压由外电路决定。</li>
+      <li>实际电源模型：电压源 = 理想电压源 \(U_S\) <b>串联</b>内阻 \(R_0\)；电流源 = 理想电流源 \(I_S\) <b>并联</b>内阻 \(R_0\)。两者可等效互换（见 2.3）。</li>
+    </ul>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>理想电压源不允许短路（电流无穷大），理想电流源不允许开路（端电压无穷大）——判断题常考。</li>
+      <li>「电路模型」不等于实际电路：模型是近似，频率很高时导线也要建模成 L、C。</li>
+    </ul>
+  </div>
+
+  <h3>1.2 电压电流的参考方向与欧姆定律</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>参考方向是你<b>事先假设</b>的正方向，像记账时先规定「收入为正」。算出负值不代表算错，只说明实际方向与假设相反。<b>关联参考方向</b>：电流从电压「+」端流入元件（像水流从高处进）。</p>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JvfAbxIXnos0P4x91x0cBKRonie" alt="关联与非关联参考方向"><figcaption>关联参考方向：电流从电压「+」端流入元件。此时 P=UI 算的是元件吸收的功率。</figcaption></figure>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>关联方向：\(U=IR\)，\(P=UI\)（吸收功率）；非关联方向：\(U=-IR\)，\(P=-UI\) 或仍用 \(P=UI\) 但解释为发出功率。</li>
+      <li>参考方向改变 → 所有相关量的<b>符号</b>改变，但物理事实（实际方向、实际功率流向）不变。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>电阻 \(R=3\ \Omega\)，标非关联参考方向（I 从「−」端流入），测得 \(I=2\text{ A}\)，求 U 并说明实际极性。</p>
+    <ol class="steps">
+      <li>非关联写 \(U=-IR=-2\times3=-6\text{ V}\)。</li>
+      <li>U 为负 → 实际极性与标的「+−」相反；电流实际方向与参考方向相同（I 为正）。</li>
+      <li>吸收功率 \(P=I^2R=12\text{ W}>0\)，与参考方向怎么标无关。</li>
+    </ol>
+  </div>
+  <div class="box warn"><span class="bt">易错点 · 两种「反」要分清</span>
+    <ul class="dots">
+      <li><b>电源箭头/极性反了</b>＝改了物理电路，电流电压的<b>实际大小方向</b>都会变。</li>
+      <li><b>参考方向反了</b>＝只改记账符号，实际电路没变，答案数值不变、符号翻号（补充 4 考的就是这个）。</li>
+    </ul>
+  </div>
+
+  <h3>1.3 电源和负载的判别</h3>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>在<b>关联</b>参考方向下算 \(P=UI\)：\(P>0\) 吸收功率 → 该元件是<b>负载</b>；\(P<0\) 发出功率 → 该元件是<b>电源</b>。</li>
+      <li>非关联方向下先换符号再判：\(P_{吸收}=-UI\)。</li>
+      <li>整个电路功率平衡：\(\sum P_{发出}=\sum P_{吸收}\)，可用来验算。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>某元件标关联方向，\(U=5\text{ V}\)、\(I=-2\text{ A}\)；另一元件 \(U=-5\text{ V}\)、\(I=-2\text{ A}\)（也关联）。判别各自是电源还是负载。</p>
+    <ol class="steps">
+      <li>元件 1：\(P=UI=5\times(-2)=-10\text{ W}<0\) → 发出 10 W → <b>电源</b>。</li>
+      <li>元件 2：\(P=(-5)\times(-2)=+10\text{ W}>0\) → 吸收 10 W → <b>负载</b>。</li>
+      <li>两者恰好功率平衡：一个发 10 W、一个收 10 W。</li>
+    </ol>
+  </div>
+
+  <h3>1.4 基尔霍夫定律（结构名词 + KCL + KVL）</h3>
+  <div class="box formula"><span class="bt">结构名词（1.4.1）</span>
+    <ul class="dots">
+      <li><b>支路</b>：流过同一电流的一段分支（一个或几个元件串联）；<b>节点</b>：三条及以上支路的连接点；<b>回路</b>：任一闭合路径；<b>网孔</b>：内部不含支路的「最小窗格」。</li>
+      <li>数网孔＝数平面图上的窗格。图 1-2 有 4 个网孔（选择 2 答案 D）。</li>
+    </ul>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EpO2bD5BJoeYjrxKaICcfCkInhc" alt="图1-1"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZGCbbKrn7oxhrNxKRsJc8V60nJc" alt="图1-2" style="margin-left:10px"><figcaption>选择 1 图 1-1（元件 a 的 U、I 为关联方向）与选择 2 图 1-2（数窗格得 4 个网孔）</figcaption></figure>
+  <div class="box formula"><span class="bt">必背（1.4.2 / 1.4.3）</span>
+    <ul class="dots">
+      <li>KCL：任一节点 \(\sum I_{入}=\sum I_{出}\)，即 \(\sum I=0\)。可推广到任一封闭面（广义节点）。</li>
+      <li>KVL：任一回路绕行一周 \(\sum U=0\)（电位升之和=电位降之和）。列写前先标绕行方向：遇元件电压与绕行同向取+、反向取−（或统一「降为正」）。</li>
+      <li>电位：\(V_a=\) 从参考点（接地符号，0 V）沿任意路径走到 a 的电位升代数和：遇电源从−到+记 +E，顺电流过电阻记 −IR。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>填空 2 电路换路前稳态：6 V 源串 2 Ω 与 4 Ω 成回路（C 开路无电流支路），求 4 Ω 上端节点 a 的电位（取电源负极为参考点）。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WyHCbu8gtowFEZxGNHlcSNTXnFd" alt="填空2电路"><figcaption>填空 2 电路（t&lt;0 稳态）</figcaption></figure>
+    <ol class="steps">
+      <li>稳态 C 相当于开路 → 回路电流 \(i=6/(2+4)=1\text{ A}\)。</li>
+      <li>从参考点（0 V）经 4 Ω 走到 a：逆着电流方向走（电流从 a 流向参考点），电位升 \(+iR=+4\text{ V}\)。</li>
+      <li>\(V_a=4\text{ V}\)，即 \(u_C(0_-)=4\text{ V}\)——与填空 2 第一空一致。</li>
+    </ol>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>KCL/KVL 只与<b>连接方式</b>有关，与元件性质无关；参考方向没标就列方程必错符号。</li>
+      <li>参考点变了各点电位都变，但任意两点间<b>电压不变</b>（判断 1 考点）。</li>
+    </ul>
+  </div>
+
+  <h3>1.5 仿真实验 · 叠加原理的验证（实验 1，4 分）</h3>
+  <div class="q">
+    <p><span class="qn">题</span>按图 5-1 实验板完成叠加原理实验接线：6 V 源、12 V 源、测量表共六根线。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IBMsb8FQQonV6MxKCgcctni4n6f" alt="图5-1 实验板"><figcaption>图 5-1 实验板端子</figcaption></figure>
+    <ol class="steps">
+      <li>6 V 源：+ 接 F、− 接 E；12 V 源：+ 接 B、− 接 C。</li>
+      <li>测量表：+ 接 A、− 接 D（表串进待测支路，红进黑出）。</li>
+      <li>验证步骤：两源共同作用读 I；只留 6 V（12 V 源<b>取下并用导线短接其插座</b>）读 I′；只留 12 V（6 V 短接）读 I″；核对 I=I′+I″（注意方向符号）。</li>
+    </ol>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QejFbSBekovZEAxo552cpL9gnve" alt="实验1答案连线"><figcaption>官方答案连线（红线）</figcaption></figure>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>不作用的电压源要<b>短路</b>（短接插座），不是把源拿走留着开路；电流源不作用才开路。</li>
+      <li>功率不能叠加：P≠P′+P″。</li>
+    </ul>
+  </div>
+</section><section class="view" id="v-ch2">
+  <p class="crumb"><a href="#home">首页</a> / 第 2 章</p>
+  <h2>第 2 章 · 复杂电路的系统化分析方法</h2>
+  <p class="lead">对应课程 2.1~2.3：支路电流法、叠加定理、二端网络与等效电源（含戴维宁定理）。卷面：计算 1＋补充 4（8 分）。</p>
+
+  <h3>2.1 支路电流法</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>最「笨」但最稳的方法：把每条支路的电流都设成未知数，用 KCL、KVL 凑够方程硬解。b 条支路就要 b 个方程：节点列 (n−1) 个 KCL，其余 b−(n−1) 个用独立回路（一般选网孔）的 KVL 补齐。</p>
+  </div>
+  <ol class="steps">
+    <li>标出各支路电流参考方向（随便设，算负只说明反向）。</li>
+    <li>对 (n−1) 个独立节点列 KCL。</li>
+    <li>选网孔列 KVL：顺绕行方向，电阻压降记 +IR（电流与绕行同向）或 −IR（反向），电源从−到+记 −E（移项后 E=ΣIR 形式更顺手）。</li>
+    <li>联立求解；负值保留负号作答，说明实际方向与参考相反。</li>
+  </ol>
+  <div class="q">
+    <p><span class="qn">例 1</span>双电源三支路电路：\(E_1=10\text{ V}\)、\(E_2=8\text{ V}\)，\(R_1=R_2=R_3=2\ \Omega\)。求各支路电流。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TZObb089TontSdxtpTtc8JnmnWh" alt="支路电流法例1"><figcaption>例 1 电路：I₁、I₂ 流入节点 a，I₃ 流出</figcaption></figure>
+    <ol class="steps">
+      <li>KCL（节点 a）：\(I_1+I_2=I_3\)。</li>
+      <li>KVL（左网孔）：\(E_1=I_1R_1+I_3R_3\Rightarrow 10=2I_1+2I_3\)。</li>
+      <li>KVL（右网孔）：\(E_2=I_2R_2+I_3R_3\Rightarrow 8=2I_2+2I_3\)。</li>
+      <li>代入 \(I_3=I_1+I_2\)：\(10=4I_1+2I_2\)，\(8=2I_1+4I_2\)。两式相加 \(18=6(I_1+I_2)\Rightarrow I_1+I_2=3\)；相减 \(2=2(I_1-I_2)\Rightarrow I_1-I_2=1\)。</li>
+      <li>解得 \(I_1=2\text{ A}\)，\(I_2=1\text{ A}\)，\(I_3=3\text{ A}\)。全为正，实际方向与参考一致。</li>
+    </ol>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 2</span>含电流源电路：\(U_S=8\text{ V}\) 串 \(R_1=2\ \Omega\) 为支路 1，\(I_S=2\text{ A}\) 为支路 2，\(R_2=2\ \Omega\) 为支路 3。求 \(I_1\)、\(I_2\)（R₂ 支路电流）。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BtRxbA8vzolEdjxLEcScZu1cnmh" alt="支路电流法例2"><figcaption>例 2 电路：电流源支路电流已知，少设一个未知数</figcaption></figure>
+    <ol class="steps">
+      <li>电流源支路电流已知 = 2 A（方向如图），未知数只剩 \(I_1\)、\(I_2\)。</li>
+      <li>KCL：\(I_1+I_S=I_2\Rightarrow I_1+2=I_2\)。</li>
+      <li>KVL 选<b>不含电流源</b>的回路（支路 1＋支路 3）：\(U_S=I_1R_1+I_2R_2\Rightarrow 8=2I_1+2I_2\Rightarrow I_1+I_2=4\)。</li>
+      <li>代入：\(I_1+(I_1+2)=4\Rightarrow I_1=1\text{ A}\)，\(I_2=3\text{ A}\)。</li>
+    </ol>
+    <p><b>为什么避开电流源列 KVL？</b>电流源两端电压未知，含它的回路会多引入一个未知电压。若不得不含，就设其端电压为 U 再补一个方程——能避则避。</p>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>方程数不够＝网孔漏列；KCL 列了 n 个（多一个必相关）。</li>
+      <li>含电流源支路：电流已知是「送分条件」，别浪费去设未知数。</li>
+    </ul>
+  </div>
+
+  <h3>2.2 叠加定理</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>线性电路里每个电源「各干各的」，响应可以分开算再相加。不作用的电源要「归零」：电压源归零＝两端电压 0＝<b>短路</b>；电流源归零＝输出电流 0＝<b>开路</b>。</p>
+  </div>
+  <ol class="steps">
+    <li>每次只留一个独立源，其余电压源短路、电流源开路（受控源保留不动）。</li>
+    <li>求分量：与原题参考方向同向取+、反向取−。</li>
+    <li>代数相加。<b>功率不能叠加</b>（P∝I²）。</li>
+  </ol>
+  <div class="q">
+    <p><span class="qn">真题 · 计算 1</span>图 4-1：\(U_S=6\text{ V}\)，\(I_S=3\text{ A}\)，\(R_1=R_2=2\ \Omega\)，求 \(I_{ab}\)。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JZlkbLQS5okeAsx8BbWcdFN4nJh" alt="图4-1"><figcaption>图 4-1</figcaption></figure>
+    <ol class="steps">
+      <li>\(I_S\) 单独（\(U_S\) 短路）：并联分流 \(I_{ab1}=\dfrac{R_1}{R_1+R_2}I_S=\dfrac{2}{4}\times3=1.5\text{ A}\)（同向）。</li>
+      <li>\(U_S\) 单独（\(I_S\) 开路）：串联回路 \(I_{ab2}=\dfrac{6}{2+2}=1.5\text{ A}\)（同向）。</li>
+      <li>\(I_{ab}=1.5+1.5=3\text{ A}\)。</li>
+    </ol>
+    <p><b>补充 4</b>（图 4-1b，参考方向改了的版本）：\(I_S\) 单独时 \(I_{21}=-1.5\text{ A}\)（与参考反向），\(U_S\) 单独时 \(I_{22}=+1.5\text{ A}\)，故 \(I_2=-1.5+1.5=0\text{ A}\)。电路没变、只是记账方向变了，分量符号就跟着变。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wan0bmrjqoI9juxGW0qcGaHVnSh" alt="图4-1b"><figcaption>图 4-1b（补充 4 用图）</figcaption></figure>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B6JObemeLoawIexD4Xwcy88Cncc" alt="Is单独作用"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z1kTbnTIxoJA4YxnXmBcOzFonEh" alt="Us单独作用" style="margin-left:10px"><figcaption>官方答案的两个分电路：左 Is 单独（Us 短路），右 Us 单独（Is 开路）</figcaption></figure>
+  </div>
+
+  <h3>2.3 二端网络和等效电源（2.3.1）＋戴维宁定理（2.3.2）</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>任何只有两个端子对外连接的复杂网络，对外都可以「装进一个黑盒子」，盒子外面只关心端口的 U-I 关系。戴维宁说：这个黑盒子等效成<b>一个电压源串一个电阻</b>。电源模型互换（2.3.1）是同一思想的小号版本：电压源串 R ↔ 电流源并 R。</p>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GJybbzAwmoc8lJxQwk8cZrvInOb" alt="电源等效变换"><figcaption>电源等效变换：12 V 串 4 Ω ↔ 3 A 并 4 Ω，端口 a-b 对外完全等效</figcaption></figure>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>互换公式：\(I_S=U_S/R\)，R 不变；电流源箭头指向电压源「+」极那一端。</li>
+      <li><b>只对外等效</b>：端口外接同样的负载，U、I 相同；但盒子内部功率不同（开路时串 R 不耗能、并 R 耗能）。</li>
+      <li>戴维宁三步骤：① 拿掉待求支路求开路电压 \(U_{oc}\)；② 独立源置零求端口等效电阻 \(R_{eq}\)；③ 画 \(U_{oc}\) 串 \(R_{eq}\) 接回待求支路。</li>
+      <li>求 \(R_{eq}\) 三招：串并联化简；开路电压/短路电流 \(R_{eq}=U_{oc}/I_{sc}\)；外加电源法（含受控源时用）。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 1</span>电压源电路：\(U_S=10\text{ V}\)，\(R_1=R_2=2\ \Omega\) 分压，负载 \(R_L=4\ \Omega\) 接在 R₂ 两端。用戴维宁求 \(I_L\)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NmkQbym4toJohxxUJEvcdDqkngd" alt="戴维宁例1"><figcaption>例 1：拿掉 RL 后断口开路电压即 R₂ 分压</figcaption></figure>
+    <ol class="steps">
+      <li>拿掉 \(R_L\)：断口开路，回路电流 \(=10/(2+2)=2.5\text{ A}\)，\(U_{oc}=2.5\times2=5\text{ V}\)。</li>
+      <li>\(U_S\) 短路：从断口看 \(R_1\parallel R_2=1\ \Omega=R_{eq}\)。</li>
+      <li>接回：\(I_L=U_{oc}/(R_{eq}+R_L)=5/(1+4)=1\text{ A}\)。</li>
+    </ol>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 2</span>电流源电路：\(I_S=3\text{ A}\) 并 \(R_1=2\ \Omega\)，再串 \(R_2=1\ \Omega\) 引出端口，负载 \(R_L=3\ \Omega\)。求 \(I_L\)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5pobTlHloZNiDxGVo1cMLDynnC" alt="戴维宁例2"><figcaption>例 2：开路时 R₂ 无电流，Uoc 全部落在 R₁ 上</figcaption></figure>
+    <ol class="steps">
+      <li>拿掉 \(R_L\)：开路 → \(R_2\) 无电流无压降；3 A 全走 \(R_1\)，\(U_{oc}=3\times2=6\text{ V}\)。</li>
+      <li>\(I_S\) 开路：从断口看 \(R_1+R_2=3\ \Omega=R_{eq}\)（串联！电流源开路后 R₁ 不再被并）。</li>
+      <li>接回：\(I_L=6/(3+3)=1\text{ A}\)。</li>
+    </ol>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>求 \(R_{eq}\) 时电源置零后拓扑会变：电压源短路可能把电阻并起来，电流源开路可能把电阻串起来（例 1 并、例 2 串）。</li>
+      <li>开路电压≠负载接上时的端电压；拿掉负载才算开路。</li>
+      <li>等效变换方向标反＝整个答案符号反。</li>
+    </ul>
+  </div>
+</section><section class="view" id="v-ch3">
+  <p class="crumb"><a href="#home">首页</a> / 第 3 章</p>
+  <h2>第 3 章 · 正弦交流电路</h2>
+  <p class="lead">对应课程 3.1~3.8：三要素、相量表示、单一元件、RLC 串联、串并联计算、谐振、功率因数提高、实验 2。卷面：选择 3，判断 2，填空 1＋补充 1，计算 2，实验 2。</p>
+
+  <h3>3.1 正弦量的三要素</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>正弦量像<b>旋转木马上的灯</b>：转得多快＝角频率 ω，灯离中心多远＝幅值，起始站在哪个角度＝初相。三个数定死一条正弦曲线。</p>
+  </div>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>三要素：幅值 \(I_m\)、角频率 \(\omega\)、初相 \(\psi\)；\(i=I_m\sin(\omega t+\psi)\)。</li>
+      <li>有效值 \(I=I_m/\sqrt2\)；\(\omega=2\pi f\)，\(f=\omega/2\pi\)（314 rad/s → 50 Hz）；周期 \(T=1/f\)。</li>
+      <li>相位差＝初相之差，<b>只有同频率</b>才能谈相位差、超前滞后、正交。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">真题 · 填空 1</span>\(i=5\sqrt2\sin(314t+72^\circ)\text{ A}\)：有效值、频率、相量。</p>
+    <ol class="steps">
+      <li>有效值 \(I=5\sqrt2/\sqrt2=5\text{ A}\)。</li>
+      <li>\(f=314/(2\pi)=50\text{ Hz}\)。</li>
+      <li>相量 \(\dot I=5\angle72^\circ\text{ A}\)（有效值＋初相）。</li>
+    </ol>
+    <p><b>补充 1</b>：\(u=100\sqrt2\sin(314t+78^\circ)\text{ V}\) → 100 V、50 Hz、\(100\angle78^\circ\text{ V}\)。套路完全相同，只换数字。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C9T7b50nYoEOPbxdQPjcLXpHnof" alt="补充1波形"><figcaption>补充 1 波形：幅值 100√2、初相 78°</figcaption></figure>
+  </div>
+
+  <h3>3.2 相量表示法</h3>
+  <div class="box plain"><span class="bt">为什么引入相量</span>
+    <p>同频率正弦量加减，用三角函数硬展开极烦。把每个正弦量在 t=0「拍一张照片」：长度＝有效值、角度＝初相，得到一个复数（相量）。同频率的箭头转速相同、相对位置不变，于是<b>正弦加减变成复数加减</b>，微积分变成乘除 jω。</p>
+  </div>
+  <div class="box formula"><span class="bt">必背 · 两种形式与换算</span>
+    <ul class="dots">
+      <li>极坐标 \(\dot I=I\angle\psi\) ↔ 代数式 \(a+jb\)：\(a=I\cos\psi\)，\(b=I\sin\psi\)；反过来 \(I=\sqrt{a^2+b^2}\)，\(\psi=\arctan(b/a)\)（看象限）。</li>
+      <li>例：\(5+j5\Rightarrow I=\sqrt{25+25}=5\sqrt2\)，\(\psi=\arctan(5/5)=45^\circ\)，即 \(5\sqrt2\angle45^\circ\)。</li>
+      <li>加减用代数式（实部虚部分别加）；乘除用极坐标（<b>模相乘除、角相加减</b>）。</li>
+      <li>符号规范：瞬时值小写 \(i,u\)；有效值大写 \(I,U\)；相量大写加点 \(\dot I,\dot U\)；幅值大写带下标 m \(I_m\)。</li>
+    </ul>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>相量写幅值不写有效值：\(5\sqrt2\sin(\cdots)\) 的相量是 5∠ψ，不是 5√2∠ψ。</li>
+      <li>相量≠正弦量：相量只是表示工具，等号两边不能一边写 i 一边写 İ。</li>
+      <li>不同频率谈相位差（判断 2：314t 与 628t 不能谈正交）。</li>
+    </ul>
+  </div>
+
+  <h3>3.3 单一元件的正弦电路</h3>
+  <div class="card" style="overflow-x:auto">
+  <table class="tb">
+    <tr><th><span>元件</span></th><th><span>相量关系</span></th><th><span>相位</span></th><th><span>功率</span></th></tr>
+    <tr><td><span>R</span></td><td><span>\(\dot U=R\dot I\)</span></td><td><span>U、I 同相</span></td><td><span>P=UI=I²R，Q=0</span></td></tr>
+    <tr><td><span>L</span></td><td><span>\(\dot U=jX_L\dot I\)，\(X_L=\omega L\)</span></td><td><span>U 超前 I 90°</span></td><td><span>P=0，Q=UI=I²X_L（感性 +）</span></td></tr>
+    <tr><td><span>C</span></td><td><span>\(\dot U=-jX_C\dot I\)，\(X_C=1/(\omega C)\)</span></td><td><span>U 滞后 I 90°</span></td><td><span>P=0，Q=−UI=−I²X_C（容性 −）</span></td></tr>
+  </table>
+  </div>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>L、C 不耗能，只和电源「来回倒腾」能量：半个周期存、半个周期还，平均功率 0。倒腾的规模用无功 Q 衡量。记忆口诀：<b>电感电流滞后（ELI）、电容电流超前（ICE）</b>；L 通直阻交（ω=0 时 XL=0）、C 通交隔直（ω=0 时 XC=∞）。</p>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>有效值 \(U=10\text{ V}\) 分别加在 \(X_L=5\ \Omega\) 的电感和 \(X_C=5\ \Omega\) 的电容上，求 I、P、Q。</p>
+    <ol class="steps">
+      <li>电感：\(I=U/X_L=2\text{ A}\)，I 滞后 U 90°；P=0，\(Q=UI=20\text{ var}\)。</li>
+      <li>电容：\(I=U/X_C=2\text{ A}\)，I 超前 U 90°；P=0，\(Q=-20\text{ var}\)。</li>
+      <li>两者 Q 符号相反——这正是并联电容能「抵消」电感无功的原因（3.7）。</li>
+    </ol>
+  </div>
+
+  <h3>3.4 电阻、电感、电容串联电路（阻抗 + 功率 + 例题）</h3>
+  <ol class="steps">
+    <li>由已知量求电流相量（通常从电阻电压入手：\(\dot I=\dot U_R/R\)，R 上 U、I 同相）。</li>
+    <li>算 \(X_L=\omega L\)、\(X_C=1/(\omega C)\)，写 \(Z=R+j(X_L-X_C)\)，化极坐标 \(|Z|\angle\varphi\)，\(\varphi=\arctan\frac{X_L-X_C}{R}\)。</li>
+    <li>\(\dot U=\dot I Z\)：模相乘、角相加；各元件电压分别乘 \(R\)、\(jX_L\)、\(-jX_C\)。</li>
+    <li>功率三件套 \(P=UI\cos\varphi\)、\(Q=UI\sin\varphi\)、\(S=UI\)；画相量图/功率三角形验证。</li>
+  </ol>
+  <div class="q">
+    <p><span class="qn">真题 · 计算 2</span>图 4-2：RLC 串联，\(R=5\ \Omega\)，\(X_L=10\ \Omega\)，\(X_C=5\ \Omega\)，\(\dot U_R=10\sqrt2\angle{-45^\circ}\text{ V}\)。求 \(\dot I\)、\(\dot U\)、cosφ、Q。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tknwbk4HpoLT3GxQ5TycWBLlnce" alt="图4-2 RLC串联"><figcaption>图 4-2</figcaption></figure>
+    <ol class="steps">
+      <li>\(\dot I=\dot U_R/R=2\sqrt2\angle{-45^\circ}\text{ A}\)。</li>
+      <li>\(Z=5+j(10-5)=5+j5=5\sqrt2\angle45^\circ\ \Omega\)。</li>
+      <li>\(\dot U=\dot I Z=2\sqrt2\times5\sqrt2\angle(-45^\circ+45^\circ)=20\angle0^\circ\text{ V}\)。</li>
+      <li>\(\cos\varphi=\cos45^\circ=0.707\)；\(Q=UI\sin\varphi=20\times2\sqrt2\times\frac{\sqrt2}{2}=40\text{ var}\)；顺带 \(P=40\text{ W}\)，\(S\approx56.6\text{ V·A}\)。</li>
+    </ol>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DIowbYBoroUAOmxnN8Icap0Dnyc" alt="RLC相量图"><figcaption>相量图验证：UR 与 I 同相，UL 超前 90°、UC 滞后 90°，相量相加（虚线）= U=20∠0°</figcaption></figure>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZ7PbAa5qoWiDzxgnGkcKQgrn5f" alt="阻抗与功率三角形"><figcaption>阻抗三角形与功率三角形相似：R↔P、X↔Q、|Z|↔S，夹角都是 φ=45°</figcaption></figure>
+  </div>
+  <div class="box plain"><span class="bt">φ 到底从哪来？（净电抗符号说话）</span>
+    <p>φ 不是题目给的，是<b>算出来的阻抗角</b>：\(\varphi=\arctan\frac{X_L-X_C}{R}\)。它同时是「总电压超前总电流的角度」。三种情形：\(X_L>X_C\) 感性 φ&gt;0（电流滞后）；\(X_L<X_C\) 容性 φ&lt;0（电流超前）；\(X_L=X_C\) 谐振 φ=0。对某条支路同理：φ 支路 = arctan(X支路/R支路)，所以「IL 滞后 U 为 φ」来自该支路自己的阻抗角；相量除法 \(\dot I=\dot U/Z\) 角相减，U 的角减 Z 的角就得到 I 的角。</p>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UYhTbegdzoUPqQxxykbc7nlXnGd" alt="净电抗三情形"><figcaption>净电抗 X=XL−XC 的三种情形：感性、容性、谐振，φ 的符号由它决定</figcaption></figure>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PyP8bB7HPoJfkix3qR9cfAJqnUc" alt="φ来源演示"><figcaption>支路阻抗角演示（图中 60° 为演示假设值）：cosφ 也可由功率表读数闭环验证 cosφ=P/(U·I)</figcaption></figure>
+  <div class="q">
+    <p><span class="qn">真题 · 选择 3</span>图 1-3：A1 读 3 A（电感支路）、A2 读 4 A（电阻支路），A3 读总电流。两支路电流相位差 90° → \(I_3=\sqrt{3^2+4^2}=5\text{ A}\)，选 C。<b>交流表读有效值，相加必须按相量</b>。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GkdybKukAo7TdUxfUUCc5Hoyn6d" alt="图1-3"><figcaption>图 1-3</figcaption></figure>
+  </div>
+
+  <h3>3.5 串并联计算（阻抗的串并联）</h3>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>复阻抗串联直接加：\(Z=Z_1+Z_2\)；并联用「积/和」：\(Z=\dfrac{Z_1Z_2}{Z_1+Z_2}\)——规则和电阻完全一样，只是运算换成复数。</li>
+      <li>技巧：加减用代数式，乘除化极坐标；最后结果按题目要求给形式。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>\(Z_1=5+j5\ \Omega\)（RL 串联）与 \(Z_2=-j5\ \Omega\)（纯 C）并联，求等效阻抗。</p>
+    <ol class="steps">
+      <li>和：\(Z_1+Z_2=5+j5-j5=5\ \Omega\)（虚部恰好消掉）。</li>
+      <li>积：\(Z_1Z_2=(5+j5)(-j5)=-j25-j^2 25=25-j25\)。</li>
+      <li>并联：\(Z=(25-j25)/5=5-j5\ \Omega\)。</li>
+      <li>化极坐标：\(|Z|=\sqrt{25+25}=5\sqrt2\)，\(\varphi=\arctan(-5/5)=-45^\circ\) → \(5\sqrt2\angle{-45^\circ}\ \Omega\)（容性）。</li>
+    </ol>
+  </div>
+
+  <h3>3.6 电路中的谐振</h3>
+  <div class="box formula"><span class="bt">必背 · 串联谐振</span>
+    <ul class="dots">
+      <li>条件：\(X_L=X_C\)，即 \(\omega_0 L=1/(\omega_0 C)\Rightarrow \omega_0=1/\sqrt{LC}\)，\(f_0=1/(2\pi\sqrt{LC})\)。</li>
+      <li>特征：\(Z=R\)（最小）、I 最大、cosφ=1（纯阻性）、\(U_L=U_C\) 且相位相反互相抵消。</li>
+      <li>品质因数 \(Q=\omega_0 L/R=1/(\omega_0 CR)\)；谐振时 \(U_L=U_C=Q\cdot U\)——<b>可能远大于电源电压</b>（过电压，电力系统要避免，无线电选台要靠它）。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>RLC 串联：\(R=10\ \Omega\)，\(L=0.1\text{ H}\)，\(C=10\ \mu\text{F}\)，电源 \(U=10\text{ V}\)。求谐振角频率、Q 与谐振时电感电压。</p>
+    <ol class="steps">
+      <li>\(\omega_0=1/\sqrt{0.1\times10\times10^{-6}}=1/\sqrt{10^{-6}}=1000\text{ rad/s}\)。</li>
+      <li>\(X_L=X_C=1000\times0.1=100\ \Omega\)；\(Q=100/10=10\)。</li>
+      <li>谐振 I=U/R=1 A；\(U_L=U_C=I\times100=100\text{ V}=Q\times U\)（电源才 10 V，元件上 100 V）。</li>
+    </ol>
+  </div>
+
+  <h3>3.7 功率因数的提高</h3>
+  <div class="box plain"><span class="bt">为什么要提高</span>
+    <p>cosφ 低 → 同样有功 P 需要更大电流 I=P/(U cosφ) → 线路损耗 I²R 大、电源容量被无功占用。办法：给感性负载<b>并联电容</b>，电容的超前无功抵消电感的滞后无功。</p>
+  </div>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>并联电容值：\(C=\dfrac{P}{\omega U^2}(\tan\varphi_1-\tan\varphi_2)\)（φ₁ 原角、φ₂ 目标角）。</li>
+      <li>并联 C 后：负载本身的电流、功率<b>都不变</b>；变的是总电流 I（变小）、总 φ（变小）、cosφ（变大）；P 不变。</li>
+      <li>不要过补偿：补到容性反而电流又变大。</li>
+    </ul>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K1yNb6G2Po9J7BxPN79cYJjXnMe" alt="功率因数提高相量图"><figcaption>并联电容：IC 把 IL 的滞后分量「抬」回来，总电流 I 变短、滞后角变小，P 不变</figcaption></figure>
+
+  <h3>3.8 电路实验 2 · 单相电路参数测量及功率因数的提高（6 分）</h3>
+  <div class="q">
+    <p><span class="qn">题</span>日光灯（RL 支路）并联电容 C，用功率表测功率。(1) 完成四根接线；(2) 判断「I=IL+IC=200+150=350 mA」是否正确。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NnT5b1TfPolDPDxdt2Vc72zfnFh" alt="图5-2 日光灯电路"><figcaption>图 5-2 待接线电路</figcaption></figure>
+    <ol class="steps">
+      <li><b>接线四根</b>：3* → 电源侧孔（电流线圈串进火线，* 接电源侧）；4 → 负载侧孔（电流线圈出）；1* → 与 3* 同一节点（电压线圈 * 端与电流线圈 * 端同极性）；2 → N 孔（电压线圈并联到负载另一端）。</li>
+      <li><b>判断：不对。</b>IL 滞后 U 为 φ、IC 超前 U 90°，相位不同必须相量相加 \(\dot I=\dot I_L+\dot I_C\)。</li>
+      <li>正确算法（把 IL 拆成有功/无功分量）：\(I=\sqrt{(I_L\cos\varphi)^2+(I_L\sin\varphi-I_C)^2}\)。代入 IL=200 mA、IC=150 mA 与实测 φ 才得真实 I；注意正交的方向：IL 与 IC 的夹角是 90°+φ，只有 φ=0（纯阻性负载）时两者才正交，得 \(I=\sqrt{I_L^2+I_C^2}=250\text{ mA}\)；φ=90°（纯电感）时两者反相，\(I=|I_L-I_C|=50\text{ mA}\)。</li>
+      <li>取值范围核对：\(I^2=I_L^2+I_C^2-2I_LI_C\sin\varphi\)，φ 在 0°~90° 之间 → I 介于 50 mA（φ=90° 反相）与 250 mA（φ=0° 正交）之间；350 mA 要求 IL 与 IC 同相，本电路不可能。</li>
+    </ol>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SY6sbJn8woiEi6xgsEVcUdoKnw5" alt="实验2答案"><figcaption>官方答案：功率表四根连线（红线）</figcaption></figure>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LGQ1byxBcoUxTIxTLXDcbgzgnEe" alt="实验2相量图五步"><figcaption>相量图五步：① 画 U 水平参考；② IL 滞后 φ；③ IC 超前 90°；④ 平行四边形合成 I；⑤ 读新 φ′ 变小</figcaption></figure>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>功率表电压线圈 * 端接反 → 指针反偏；电流线圈并联进电路 → 烧表。</li>
+      <li>有效值直加：U≠UR+UL+UC、I≠IL+IC（选择 3、实验 2 都考）。</li>
+      <li>以为并联电容后有功变大：P 不变，变的是 Q 与总电流。</li>
+    </ul>
+  </div>
+</section><section class="view" id="v-ch4">
+  <p class="crumb"><a href="#home">首页</a> / 第 4 章</p>
+  <h2>第 4 章 · 一阶线性电路的暂态分析</h2>
+  <p class="lead">对应课程 4.1~4.5：换路定则与初始值、经典法、RC 三种响应、三要素法、矩形脉冲激励响应。卷面：填空 2＋补充 2，计算 4，判断 4。</p>
+
+  <h3>4.1 换路定则和初始值</h3>
+  <div class="box plain"><span class="bt">暂态为什么产生（4.1.1）</span>
+    <p>储能元件的能量不能突变（功率有限时 \(W=\tfrac12Cu_C^2,\ \tfrac12Li_L^2\) 跳变需要无穷大功率）。电路结构或参数一变（换路），旧稳态的能量要慢慢过渡到新稳态——这段过渡就是暂态。<b>只有含储能元件的电路才有暂态</b>；纯电阻电路换路即刻完成。</p>
+  </div>
+  <div class="box formula"><span class="bt">必背（4.1.2 / 4.1.3）</span>
+    <ul class="dots">
+      <li>换路定则：\(u_C(0_+)=u_C(0_-)\)，\(i_L(0_+)=i_L(0_-)\)。<b>只有这两个量</b>连续；i_C、u_L、电阻上的 U/I 都可以跳变。</li>
+      <li>求 0−：换路前稳态 → <b>C 当开路（像电压表，只读压不走流）、L 当短路（像电流表，只走流不压降）</b>，用直流电路算出 u_C(0−)、i_L(0−)。</li>
+      <li>求 0+：画换路后电路，把 C 换成值为 u_C(0+) 的<b>电压源</b>、L 换成值为 i_L(0+) 的<b>电流源</b>，其余按直流算 → 得任何量的 0+ 值。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">真题 · 填空 2</span>图 2-1：t=0 时 S 断开，求 \(u_C(0_+)\) 与断开瞬间 2 Ω 支路电流 \(i_1(0_+)\)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WyHCbu8gtowFEZxGNHlcSNTXnFd" alt="填空2电路"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NkdfbehAFozgCVx1CmTcT4AknSf" alt="填空2补充电路" style="margin-left:10px"><figcaption>图 2-1 与补充 2 电路（S 均 t=0 断开）</figcaption></figure>
+    <ol class="steps">
+      <li>0− 稳态：C 开路 → 6 V 源与 2 Ω、4 Ω 成回路，\(i=6/6=1\text{ A}\)；从断开的 C 两端看进去（像接电压表）读到的就是 4 Ω 的分压：\(u_C(0_-)=6\times\frac{4}{2+4}=4\text{ V}\)。</li>
+      <li>换路定则：\(u_C(0_+)=4\text{ V}\)。</li>
+      <li>0+ 等效：S 断开后 C 用 4 V 源代替。2 Ω 电阻上端被电源钉在 6 V、下端被 C 钉在 4 V → \(u_R(0_+)=6-4=2\text{ V}\) → \(i_1(0_+)=2/2=1\text{ A}\)。</li>
+    </ol>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KbdDbdQtHomWmzxaQoacxA0Unfh" alt="0-稳态等效"><figcaption>0− 稳态等效：C 开路＝电压表，读 4 Ω 分压得 4 V</figcaption></figure>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PE08bw6RCoHKqIxhbUYctZA6n9e" alt="0+等效"><figcaption>0+ 等效：C 换成 4 V 源，2 Ω 两端被 6 V 与 4 V「钉死」，压差 2 V → i₁=1 A</figcaption></figure>
+    <p><b>补充 2</b>：同套路换数字 → \(u_C(0_+)=5\text{ V}\)、\(i(0_+)=0\text{ A}\)（断开后该支路无回路）。</p>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>把 i_C、u_L 也写成连续——错，它们最爱跳变。</li>
+      <li>0− 用换路<b>前</b>电路、0+ 用换路<b>后</b>电路，两张图别混。</li>
+      <li>「从 C 两端看进去」就是开路电压：C 不走电流，但它两端有电压，像电压表并联读数。</li>
+    </ul>
+  </div>
+
+  <h3>4.2 暂态分析的经典法</h3>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>经典法＝老实解微分方程。RC 串联接 Us：KVL 得 \(RC\frac{du_C}{dt}+u_C=U_S\)。解＝<b>特解</b>（新稳态值 \(u_C(\infty)=U_S\)）＋<b>通解</b>（\(Ae^{-t/\tau}\)，τ=RC）。代入初始值定 A：\(A=u_C(0_+)-U_S\)。于是 \(u_C(t)=U_S+[u_C(0_+)-U_S]e^{-t/\tau}\)——<b>这正是三要素法</b>。所以三要素法不是新公式，是经典法解的「打包形式」：特解→f(∞)，通解系数→f(0+)−f(∞)，指数里的 τ→时间常数。考试直接用三要素，经典法用来理解来源。</p>
+  </div>
+
+  <h3>4.3 RC 电路的三种响应</h3>
+  <div class="card" style="overflow-x:auto">
+  <table class="tb">
+    <tr><th><span>响应</span></th><th><span>条件</span></th><th><span>物理意义</span></th><th><span>形式（uC）</span></th></tr>
+    <tr><td><span>零输入</span></td><td><span>无电源，仅初始储能</span></td><td><span>存量能量自己放完</span></td><td><span>\(u_C=U_0e^{-t/\tau}\)</span></td></tr>
+    <tr><td><span>零状态</span></td><td><span>初始储能为 0，仅电源</span></td><td><span>空杯子被电源灌满</span></td><td><span>\(u_C=U_S(1-e^{-t/\tau})\)</span></td></tr>
+    <tr><td><span>全响应</span></td><td><span>两者都有</span></td><td><span>旧存量＋新灌入叠加</span></td><td><span>\(u_C=U_S+(U_0-U_S)e^{-t/\tau}\)</span></td></tr>
+  </table>
+  </div>
+  <div class="box formula"><span class="bt">必背 · 分解关系</span>
+    <ul class="dots">
+      <li>全响应＝零输入响应＋零状态响应（线性叠加）；也＝稳态分量＋暂态分量。</li>
+      <li>验算例（下面例 D）：\(5e^{-500t}+15(1-e^{-500t})=15-10e^{-500t}\) ✓ 与三要素结果一致。</li>
+    </ul>
+  </div>
+
+  <h3>4.4 三要素法（4.4.1 / 4.4.2）</h3>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>\(f(t)=f(\infty)+[f(0_+)-f(\infty)]e^{-t/\tau}\)，任何电压电流都适用（一阶线性电路）。</li>
+      <li>\(\tau=R_{eq}C\) 或 \(L/R_{eq}\)：Req 从储能元件两端看进去、独立源置零。</li>
+      <li>τ 的物理意义：过渡快慢的尺度；t=τ 完成 63.2%，3τ 完成 95%，5τ 认为结束。τ 越大越慢。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">真题 · 计算 4</span>图 4-4：RC 零输入，\(u_C(0_+)=20\text{ V}\)，\(R=2\text{ k}\Omega\)，\(C=1\ \mu\text{F}\)。求 u_C(t) 与 τ。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GFyDbGxBXoBz1sxWHkac9DRnnLd" alt="图4-4"><figcaption>图 4-4</figcaption></figure>
+    <ol class="steps">
+      <li>\(u_C(0_+)=20\text{ V}\)；\(u_C(\infty)=0\)（无源，放完）。</li>
+      <li>\(\tau=RC=2000\times10^{-6}=2\times10^{-3}\text{ s}=2\text{ ms}\)，\(1/\tau=500\text{ s}^{-1}\)。</li>
+      <li>\(u_C(t)=0+(20-0)e^{-500t}=20e^{-500t}\text{ V}\)。</li>
+    </ol>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRY8bUBmtoXC7Hx8z1hcsRzonId" alt="RC波形三标注"><figcaption>波形三标注：起点 20 V、按 τ=2 ms 衰减、终值 0；t=τ 处剩 36.8%</figcaption></figure>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 A · RL 零状态</span>12 V 源串 R=4 Ω、L=2 H，t=0 合闸，求 i_L(t)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JJEzbJK4poiDvvxNhHFccM1Nnrg" alt="例A电路与波形"><figcaption>例 A：iL 从 0 爬向 3 A，τ=L/R=0.5 s</figcaption></figure>
+    <ol class="steps">
+      <li>\(i_L(0_+)=i_L(0_-)=0\)；\(i_L(\infty)=12/4=3\text{ A}\)（稳态 L 短路）。</li>
+      <li>\(\tau=L/R=2/4=0.5\text{ s}\)。</li>
+      <li>\(i_L(t)=3+(0-3)e^{-2t}=3(1-e^{-2t})\text{ A}\)。</li>
+    </ol>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 B · RL 全响应</span>12 V 源经 R₁=2 Ω 与 R₂=2 Ω 并联供 L=1 H；t=0 断开 S 切掉 R₁ 支路，求 i_L(t)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XaUWbdJxIoLmgAxfXsdcZ68FnMb" alt="例B电路与波形"><figcaption>例 B：iL 从 12 A 衰减到 6 A，τ=1/2 s</figcaption></figure>
+    <ol class="steps">
+      <li>0−：R₁∥R₂=1 Ω → \(i_L(0_-)=12/1=12\text{ A}\)；换路定则 \(i_L(0_+)=12\text{ A}\)。</li>
+      <li>∞：只剩 R₂=2 Ω → \(i_L(\infty)=12/2=6\text{ A}\)。</li>
+      <li>\(\tau=L/R_2=1/2=0.5\text{ s}\)。</li>
+      <li>\(i_L(t)=6+(12-6)e^{-2t}=6+6e^{-2t}\text{ A}\)。</li>
+    </ol>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 C · RC 零状态求 iC</span>10 V 源串 R=2 kΩ、C=1 μF，t=0 合闸，求 i_C(t)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JYAobvYeHo87PHxwegqcUomunyf" alt="例C电路与波形"><figcaption>例 C：iC 从 5 mA 跳到 0（电容电流可以突变）</figcaption></figure>
+    <ol class="steps">
+      <li>0+：C 电压 0 → 相当于 0 V 源（短路）→ \(i_C(0_+)=10/2000=5\text{ mA}\)。</li>
+      <li>∞：C 开路 → \(i_C(\infty)=0\)。</li>
+      <li>\(\tau=RC=2\text{ ms}\) → \(i_C(t)=5e^{-500t}\text{ mA}\)。</li>
+    </ol>
+    <p><b>大小写提醒</b>：随时间变的瞬时值写小写 \(i_C(t),u_C(t)\)；不随时间变的常量（有效值、稳态值、初始值）写大写或带 (0+)、(∞) 标注，如 \(I_C=5\text{ mA}\) 指初始常量、\(U_C=20\text{ V}\) 指稳态/给定值。</p>
+  </div>
+  <div class="q">
+    <p><span class="qn">例 D · RC 全响应＋分解验算</span>\(u_C(0_+)=5\text{ V}\)，Us=15 V，R=2 kΩ，C=1 μF，求 u_C(t) 并分解。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N8udbRi0xobdycxe1CJcwdGBnVb" alt="例D电路与波形"><figcaption>例 D：从 5 V 爬向 15 V；零输入＋零状态两条虚线合成实线</figcaption></figure>
+    <ol class="steps">
+      <li>三要素：5、15、τ=2 ms → \(u_C(t)=15+(5-15)e^{-500t}=15-10e^{-500t}\text{ V}\)。</li>
+      <li>零输入分量：\(5e^{-500t}\)；零状态分量：\(15(1-e^{-500t})\)。</li>
+      <li>相加：\(5e^{-500t}+15-15e^{-500t}=15-10e^{-500t}\) ✓。</li>
+    </ol>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>求 i_C、i_R 等非状态量：先求 u_C/i_L 的三要素，再用 0+ 等效电路推其他量；别对 i_C 直接套「不能突变」。</li>
+      <li>τ 里的 Req 看错端口：必须从储能元件两端看、源置零。</li>
+      <li>指数写 −t/τ 还是 −500t：τ=2 ms 时 1/τ=500 s⁻¹，t 用秒。</li>
+    </ul>
+  </div>
+
+  <h3>4.5 RC 电路在矩形脉冲激励下的响应</h3>
+  <div class="box formula"><span class="bt">必背 · 两个时间指标</span>
+    <ul class="dots">
+      <li>上升时间 \(t_r\)：10%→90% 所需时间，\(t_r=\tau\ln 9\approx2.2\tau\)。</li>
+      <li>延迟时间 \(t_d\)：0→50% 所需时间，\(t_d=\tau\ln 2\approx0.69\tau\)。</li>
+      <li>参数影响定量看：R×2 → τ×2 → tr、td 都×2；同时初始充电电流 \(U/R\) 减半。C×2 同理 τ×2。</li>
+    </ul>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A7NSbwZgroO6T8xPHxQcMzCMnsJ" alt="矩形脉冲响应三面板"><figcaption>左：阶跃响应上 tr、td 的位置；中：τ≪半周期，充放得完，uC≈方波；右：τ≫半周期，充不动，uC≈三角纹波（积分效果）</figcaption></figure>
+  <div class="box plain"><span class="bt">τ 与脉冲宽度 T 的三种关系</span>
+    <ul class="dots">
+      <li>\(\tau\ll T\)：每个半周期内充/放都完成 → u_C 波形≈输入方波（边沿是指数圆角）。</li>
+      <li>\(\tau\gg T\)：还没充多少脉冲就翻了 → u_C 只有小纹波，近似对输入<b>积分</b>（输出取 C、τ≫T＝积分电路）。</li>
+      <li>输出改取 R 且 τ≪T：电阻上只在跳变瞬间有尖峰＝<b>微分电路</b>。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <p><span class="qn">例</span>R=1 kΩ、C=1 μF 的 RC 串联电路：求 τ、tr、td；若脉冲半周期 5 ms 与 0.5 ms，输出（取 C）各像什么？</p>
+    <ol class="steps">
+      <li>\(\tau=RC=1\text{ ms}\)；\(t_r=2.2\text{ ms}\)；\(t_d=0.69\text{ ms}\)。</li>
+      <li>半周期 5 ms＝5τ：充放基本完成 → u_C≈方波（中图）。</li>
+      <li>半周期 0.5 ms＝0.5τ：只充到约 39% 就翻 → 小三角纹波（右图），近似积分。</li>
+      <li>若 R 换成 2 kΩ：τ=2 ms，tr=4.4 ms、td=1.38 ms，全部翻倍、波形更「圆」。</li>
+    </ol>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>tr 不是 0→100%（那是无穷大），是 10%→90%；td 是到 50% 不是到 63%。</li>
+      <li>微分/积分看「输出取谁＋τ 与 T 关系」两个条件，缺一不可。</li>
+    </ul>
+  </div>
+</section><section class="view" id="v-appx">
+<p class="crumb"><a href="#home">首页</a> / 考试附录</p>
+<h2>考试附录 · 截图章节之外但复习卷必考</h2>
+<div class="box warn"><span class="bt">为什么保留</span><p>课程 App 截图章节止于第 4 章，但官方复习卷明确考三相（计算 3、选择 4/5）、变压器（填空 3）、电机（填空 4＋补充 3、选择 6/7/8）、控制电路（分析设计 8 分）与安全用电（判断 3/5/6/7）。这部分不混进第 1~4 章主体，单独放这里，按卷面题号复习即可。</p></div>
+
+  <p class="crumb"><a href="#home">首页</a> / 考试附录</p>
+  <h2>附录 B · 变压器：变比、同名端与额定值</h2>
+  <p class="lead">对应考点：变压器工作原理与应用、同名端、额定值计算。卷面：选择 5，判断 5，填空 3。</p>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>变压器是<b>磁耦合的齿轮组</b>：原边交变电流在铁芯里造交变磁通，磁通穿过副边感应出电压。匝数比就是齿轮比：匝数多的一侧电压高、电流小（功率近似不变）。它还能「变换阻抗」：副边接 Z，原边看进去是 K²Z——像齿轮换算惯量。</p>
+  </div>
+  <h3>核心公式</h3>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>变比 \(K=N_1/N_2\approx U_1/U_2\)；电流比 \(I_1/I_2\approx 1/K\)；阻抗变换 \(Z'=K^2 Z\)。</li>
+      <li>额定容量（单相）\(S_N=U_{2N}I_{2N}\)，由此求额定电流。</li>
+      <li>同名端：绕向使磁通相助的两端（打点端）。电流都从同名端流入时磁通相加；顺串 \(L=L_1+L_2+2M\)，反串 \(L=L_1+L_2-2M\)。</li>
+      <li>变压器只能变<b>交流</b>：直流磁通不变，副边无感应电压。</li>
+    </ul>
+  </div>
+  <h3>真题演示 · 填空 3（2 空）</h3>
+  <div class="q">
+    <p><span class="qn">题</span>单相照明变压器 \(S_N=22\text{ kV·A}\)，3300 V / 220 V。求变比 K 与副边额定电流 \(I_{2N}\)。</p>
+    <ol class="steps">
+      <li>\(K=3300/220=15\)。</li>
+      <li>\(I_{2N}=S_N/U_{2N}=22000/220=100\text{ A}\)。</li>
+    </ol>
+  </div>
+  <h3>选择 5 · 同名端判断</h3>
+  <div class="q">
+    <p><span class="qn">题</span>图 1-4 绕组绕向如图，互为同名端的一组接线端是？<b>答 A：1 与 7</b>。判断法：沿铁芯看绕向，电流从 1 流入与从 7 流入产生的磁通方向相同 → 1、7 为同名端。考试时可用「右手螺旋：四指顺绕向、拇指指磁通」逐组验证。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X8v5bLJ6ooYoBBxIiA1coKCGnHc" alt="图1-4 变压器绕组"><figcaption>图 1-4</figcaption></figure>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>变阻抗写成 K 倍：是 K² 倍。</li>
+      <li>电流比写成正比：电压与匝数成正比、电流与匝数成反比。</li>
+      <li>用 \(S_N=U_{1N}I_{1N}\) 求副边电流时电压代错侧：求哪侧电流就用哪侧额定电压。</li>
+      <li>判断 5 为 √：变压器确实同时变电压、变电流、变阻抗。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 视图：模块6 电动机
+
+  <p class="crumb"><a href="#home">首页</a> / 考试附录</p>
+  <h2>附录 C · 三相异步电动机：旋转磁场、转差与铭牌</h2>
+  <p class="lead">对应考点：工作原理、铭牌数据、同步转速与转差率、额定转矩、调速方法。卷面：选择 7，判断 6，填空 4（含补充 3）。</p>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>定子三相绕组在空间互差 120°，通入时间上互差 120° 的三相电流，合成磁场就<b>原地旋转</b>起来，转速 \(n_0=60f/p\)。转子像<b>追公交车的人</b>：磁场是车，转子是人，人必须比车慢一点才能「被车带着跑」（有相对切割才有感应电流和转矩），所以 n 永远略小于 n0，「异步」由此得名。</p>
+  </div>
+  <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SUSlbWUOKoe387xwtD3cxY1GnJb" alt="旋转磁场与转差"><figcaption>左：三相绕组轴互差120°，合成磁场旋转；右：转子转速永远追不上同步转速</figcaption></figure>
+  <h3>核心公式</h3>
+  <div class="box formula"><span class="bt">必背</span>
+    <ul class="dots">
+      <li>同步转速 \(n_0=60f/p\)（p 为<b>极对数</b>）：f=50 Hz 时 p=1→3000，p=2→1500，p=3→1000 r/min。</li>
+      <li>转差率 \(s=(n_0-n)/n_0\)；额定运行时 s 约 0.01~0.06。由铭牌 nN 反推 n0：取比 nN 略大的标准转速。</li>
+      <li>额定转矩 \(T_N=9550\,P_N/n_N\)（PN 用 kW、nN 用 r/min，得 N·m）。PN 是<b>轴上输出机械功率</b>，不是输入电功率。</li>
+      <li>鼠笼式最常用调速：<b>变频调速</b>（改变 f 即改变 n0）；变极调速改 p；转子串电阻只适用于绕线式。</li>
+    </ul>
+  </div>
+  <h3>解题套路（铭牌三问）</h3>
+  <ol class="steps">
+    <li>看 nN≈1440/1450 → n0=1500 → p=2；nN≈960 → n0=1000 → p=3。</li>
+    <li>\(s_N=(n_0-n_N)/n_0\)。</li>
+    <li>\(T_N=9550 P_N/n_N\)，直接代铭牌 PN、nN。</li>
+  </ol>
+  <h3>真题演示 · 填空 4 与补充 3</h3>
+  <div class="q">
+    <p><span class="qn">填空 4</span>铭牌：\(P_N=4\text{ kW}\)，\(U_N=380\text{ V}\)，\(I_N=8.8\text{ A}\)，\(n_N=1440\text{ r/min}\)，\(\cos\varphi=0.84\)，\(f_N=50\text{ Hz}\)。</p>
+    <ol class="steps">
+      <li>nN=1440 接近 1500 → \(n_0=1500\)，\(p=60\times50/1500=2\)。</li>
+      <li>\(s_N=(1500-1440)/1500=0.04\)。</li>
+      <li>\(T_N=9550\times4/1440\approx26.5\text{ N·m}\)。</li>
+    </ol>
+    <p><span class="qn">补充 3</span>铭牌图：Y123S-4、3 kW、380 V、7.2 A、1450 r/min、cosφ 0.76、η 0.88、Y 接、50 Hz。型号尾缀「4」= 4 极 = 2 对极，与 nN=1450→n0=1500 一致：p=2；\(s_N=(1500-1450)/1500\approx0.03\)；\(T_N=9550\times3/1450\approx19.76\text{ N·m}\)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GmNRbl1Qtomp8exQ4qxcwRpTnQc" alt="补充3铭牌"><figcaption>补充 3 铭牌数据</figcaption></figure>
+  </div>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>p 是极对数不是极数：型号「-4」是 4 极 → p=2。</li>
+      <li>判断 6「n0 小于 n」为 ×：电动机状态必须 n&lt;n0。</li>
+      <li>TN 公式里 PN 代输入电功率：必须代轴上输出功率（铭牌 PN）。</li>
+      <li>9550 系数记成 9.55：kW 配 9550，W 配 9.55。</li>
+      <li>鼠笼电机选「转子串电阻调速」：那是绕线式的方法。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 视图：模块7 控制与安全
+
+  <p class="crumb"><a href="#home">首页</a> / 考试附录</p>
+  <h2>附录 D · 继电接触控制与安全用电</h2>
+  <p class="lead">对应考点：常用控制电器及图形符号、基本控制电路分析与设计、保护环节、安全用电。卷面：选择 6，判断 7，分析设计题（8 分）。</p>
+  <div class="box plain"><span class="bt">通俗理解</span>
+    <p>控制电路就是<b>用小电流指挥大电流</b>：按钮 SB 是「手指」，接触器 KM 是「电磁开关」（线圈得电→主触点闭合→电机通电），热继电器 FR 是「过载保镖」，熔断器 FU 是「短路保险丝」。自锁=松开按钮后靠自己的辅助触点保持通电；互锁=把对方的常闭触点串进自己回路，保证两人不能同时上岗。</p>
+  </div>
+  <h3>电器符号与功能速记</h3>
+  <table class="tb">
+    <tr><th><span>符号</span></th><th><span>名称</span></th><th><span>功能 / 接法</span></th></tr>
+    <tr><td><span>Q</span></td><td><span>刀开关 / 断路器</span></td><td><span>电源隔离，主电路最前端</span></td></tr>
+    <tr><td><span>FU</span></td><td><span>熔断器</span></td><td><span>短路保护，串在被保护回路</span></td></tr>
+    <tr><td><span>KM</span></td><td><span>接触器</span></td><td><span>线圈在控制回路；主触点在主电路；辅助常开并接起动按钮=自锁；辅助常闭串对方回路=互锁</span></td></tr>
+    <tr><td><span>FR</span></td><td><span>热继电器</span></td><td><span>发热元件串主电路；常闭触点串控制回路 → 过载保护（不能作短路保护）</span></td></tr>
+    <tr><td><span>SB</span></td><td><span>按钮</span></td><td><span>起动用常开、停止用常闭；停止按钮串在干路</span></td></tr>
+  </table>
+  <h3>真题演示 · 分析设计题（8 分）</h3>
+  <div class="q">
+    <p><span class="qn">题</span>主电路如图 6-1（M1 由 KM1/FR1 控制、M2 由 KM2/FR2 控制）。设计控制电路满足：① SB1 起动 M1；② SB2 起动 M2 后 M1 自动停；③ SB 总停；④ 有过载与短路保护。并指出过载、短路保护器件。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CytqbP41joRckexKncNci87enhe" alt="图6-1 主电路"><figcaption>图 6-1 主电路</figcaption></figure>
+    <ol class="steps">
+      <li><b>M1 支路</b>：SB1 常开并联 KM1 辅助常开（自锁）→ 串联 <b>KM2 辅助常闭</b> → KM1 线圈 → FR1 常闭。KM2 常闭是关键：M2 一起动，KM2 得电使其常闭断开，M1 自动停（顺序互锁）。</li>
+      <li><b>M2 支路</b>：SB2 常开并联 KM2 辅助常开（自锁）→ KM2 线圈 → FR2 常闭。</li>
+      <li><b>干路</b>：FU2 → SB 总停常闭 → 两条支路并联。</li>
+      <li><b>保护</b>：过载保护 = 热继电器 FR1、FR2（常闭串线圈回路）；短路保护 = 熔断器 FU1（主电路）、FU2（控制电路）。</li>
+    </ol>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ne9TbGwuyoTWSUx5a9tc8MbWnRe" alt="控制电路答案"><figcaption>官方答案控制电路：注意 KM2 常闭串在 KM1 线圈支路里</figcaption></figure>
+  </div>
+  <h3>选择 6 · 没有自锁触点会怎样</h3>
+  <div class="q">
+    <p><span class="qn">题</span>图 1-5：SB1 常闭串 SB2 常开，再串 KM 线圈与 FR 常闭，<b>没有并联 KM 辅助常开</b>。按下 SB2 电机起动，但手一松 SB2 复位、线圈断电 → <b>答 C：能起动但不能自锁</b>（点动电路）。D 错在「保持运行」，A 错在 FR 只管过载不管短路，B 错在按下 SB1（常闭）会断开回路使电机停。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AiogbWDnCovx5ex1WcqcoLUDnpO" alt="图1-5 控制电路"><figcaption>图 1-5</figcaption></figure>
+  </div>
+  <h3>安全用电要点</h3>
+  <ul class="dots">
+    <li>保护接地（IT/TT 系统）与保护接零（TN 系统）：目的都是设备漏电时降低人体接触电压 / 促使保护动作。</li>
+    <li>安全电压等级：42、36、24、12、6 V；一般干燥场所安全电压 36 V，潮湿金属容器内 12 V。</li>
+    <li>触电急救第一步：断电源（拉闸/绝缘物挑线），不能徒手拉人。</li>
+    <li>同一系统不允许一部分设备接零、另一部分接地混用。</li>
+  </ul>
+  <div class="box warn"><span class="bt">易错点</span>
+    <ul class="dots">
+      <li>判断 7「接触器线圈可串联」为 ×：线圈阻抗不同会分压不均，谁都吸不合，<b>线圈只能并联</b>。</li>
+      <li>把 FR 当短路保护、FU 当过载保护：功能记反。</li>
+      <li>自锁触点并错位置：必须并联在<b>起动按钮</b>两端，而不是停止按钮两端。</li>
+      <li>互锁用常开触点：互锁必须用<b>对方</b>的常闭。</li>
+      <li>设计题漏画 FU2 或 FR 常闭：保护环节是评分点（本题明确 1+1 分）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 视图：复习卷自测
+</section>
+<section class="view" id="v-exam">
+  <p class="crumb"><a href="#home">首页</a> / 复习卷自测</p>
+  <h2>复习卷逐题自测（先做，再点开答案）</h2>
+  <p class="lead">与官方复习卷完全同序：选择 8 → 判断 7 → 填空 4+补充 → 计算 4+补充 → 实验 2 → 分析设计 1。解析链接到对应模块。</p>
+
+  <h3>一、选择题（8×2=16 分）</h3>
+  <div class="q"><p><span class="qn">1.</span>图 1-1 中 a、b、c、d 四个元件的电压电流参考方向已标注，哪个元件上的电压电流参考方向是<b>关联</b>的？</p>
+    <p class="opts"><span>（A）元件 a</span><span>（B）元件 b</span><span>（C）元件 c</span><span>（D）元件 d</span></p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EpO2bD5BJoeYjrxKaICcfCkInhc" alt="图1-1"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：A</p><p>关联=电流从电压「+」端流入。元件 a 的 I1 从 U1 的「+」端流入，符合；其余三个元件电流均从「+」端流出（非关联）。见 <a href="#ch1">模块 1</a> 参考方向图。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">2.</span>图 1-2 电路的网孔数目描述正确的是？</p>
+    <p class="opts"><span>（A）3 个</span><span>（B）4 个</span><span>（C）5 个</span><span>（D）6 个</span></p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZGCbbKrn7oxhrNxKRsJc8V60nJc" alt="图1-2"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：B</p><p>网孔=内部不含支路的最小回路。平面图上数「窗格」：左上、右上、左下、右下共 4 个。外圈大回路不是网孔。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">3.</span>图 1-3 正弦交流电路，A1 读 3 A、A2 读 4 A，则 A3 读数正确的是？</p>
+    <p class="opts"><span>（A）0 A</span><span>（B）1 A</span><span>（C）5 A</span><span>（D）7 A</span></p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GkdybKukAo7TdUxfUUCc5Hoyn6d" alt="图1-3"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：C</p><p>L 支路电流滞后电压 90°、R2 支路电流与电压同相，两者正交：\(I_3=\sqrt{3^2+4^2}=5\text{ A}\)。交流有效值不能代数相加。见 <a href="#ch3">模块 3</a>。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">4.</span>下列有关中性线表述<b>错误</b>的是？</p>
+    <p class="opts"><span>（A）中性线不能装熔断器或者开关</span><span>（B）中性线可保证负载的相电压对称</span><span>（C）中性线上的电流恒为零</span><span>（D）中性线有时可以不用</span></p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：C</p><p>只有三相对称时中性线电流才为零；不对称时不为零，「恒为零」错。A、B、D 均正确（对称负载如三相电机可不用中性线）。见 <a href="#ch4">模块 4</a>。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">5.</span>变压器绕组如图 1-4，互为同名端的一组接线端是？</p>
+    <p class="opts"><span>（A）1，7</span><span>（B）2，10</span><span>（C）3，8</span><span>（D）4，6</span></p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X8v5bLJ6ooYoBBxIiA1coKCGnHc" alt="图1-4"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：A</p><p>按绕向用右手螺旋判断磁通方向：电流从 1 流入与从 7 流入时磁通相助，故 1、7 为同名端。见 <a href="#ch5">模块 5</a>。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">6.</span>图 1-5 为「起动与停止」控制电路，说法正确的是？</p>
+    <p class="opts"><span>（A）FR 用于过载及短路保护</span><span>（B）按下 SB1 按钮，电动机不会停止转动</span><span>（C）按下 SB2 按钮，电动机起动，但电路不能实现自锁</span><span>（D）本控制电路可以实现电机起动、保持运行及停止运行</span></p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AiogbWDnCovx5ex1WcqcoLUDnpO" alt="图1-5"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：C</p><p>缺少并联在 SB2 两端的 KM 辅助常开（自锁触点），松手即停=点动。FR 只作过载保护；SB1 是常闭停止按钮，按下会停。见 <a href="#ch7">模块 7</a>。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">7.</span>鼠笼式电动机最常用的调速方法是？</p>
+    <p class="opts"><span>（A）变压调速</span><span>（B）转子串电阻调速</span><span>（C）变极调速</span><span>（D）变频调速</span></p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：D</p><p>变频调速平滑、范围宽、效率高，是鼠笼电机主流方案；转子串电阻只适用绕线式。见 <a href="#ch6">模块 6</a>。</p></div></details>
+  </div>
+  <div class="q"><p><span class="qn">8.</span>图 1-6 三盏相同白炽灯 Y 接带中性线接 380 V 三相电源正常发光，断开 K2 后 L1、L3 判断正确的是？</p>
+    <p class="opts"><span>（A）都烧毁了，不再发光</span><span>（B）不受影响，仍正常发光</span><span>（C）都略为变亮些</span><span>（D）都略为变暗些</span></p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IeXJbtyO3o476fxqC6NcdEzIn4c" alt="图1-6"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：B</p><p>有中性线时各相电压被钳位为 220 V，L2 支路断开不影响 L1、L3。若没有中性线才会中性点漂移。见 <a href="#ch4">模块 4</a>。</p></div></details>
+  </div>
+
+  <h3>二、判断题（7×2=14 分）</h3>
+  <div class="q"><p><span class="qn">1.</span>小丽家本月用了 250 度电，也可讲她家消耗电能 250 千瓦。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：×</p><p>「度」= kW·h 是能量单位；千瓦是功率单位。应为 250 千瓦时。</p></div></details></div>
+  <div class="q"><p><span class="qn">2.</span>\(i_1=15\sin(314t+60^\circ)\text{ A}\)，\(i_2=20\sin(628t+150^\circ)\text{ A}\)，初相相差 90°，因此 i1 和 i2 正交。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：×</p><p>ω 不同（314 vs 628）频率不同，相位差随时间变化，不能谈正交。只有同频率正弦量才有固定相位差。</p></div></details></div>
+  <div class="q"><p><span class="qn">3.</span>三相负载电路中，如果 \(Z_1=Z_2=Z_3\)（复阻抗相等），那么该三相负载是对称负载。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：√</p><p>对称负载定义即三相复阻抗完全相等（模与阻抗角都相等）。</p></div></details></div>
+  <div class="q"><p><span class="qn">4.</span>换路瞬间，电容上的电压和电流都不能突变。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：×</p><p>换路定则只约束电容<b>电压</b>（和电感电流）；电容电流可以突变，如填空 2 中 i1 从 0 跳到 1 A。</p></div></details></div>
+  <div class="q"><p><span class="qn">5.</span>变压器具有变电压、变电流、变阻抗的作用。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：√</p><p>K 倍变压、1/K 变流、K² 变阻抗。</p></div></details></div>
+  <div class="q"><p><span class="qn">6.</span>三相异步电动机同步转速 n0 小于转子转速 n。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：×</p><p>电动状态必须 n&lt;n0，否则没有相对切割、没有转矩。</p></div></details></div>
+  <div class="q"><p><span class="qn">7.</span>画控制电路时，交流接触器线圈根据要求可设计为串联或者并联形式。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：×</p><p>线圈只能并联。串联会因阻抗差异分压不均，两个接触器都不可靠吸合。</p></div></details></div>
+
+  <h3>三、填空题（10 空×2=20 分）</h3>
+  <div class="q"><p><span class="qn">1.</span>已知 \(i=5\sqrt2\sin(314t+72^\circ)\text{ A}\)，则有效值 I=____，频率 f=____，相量 \(\dot I\)=____。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：5 A；50 Hz；5∠72° A</p><p>有效值=幅值/√2；f=314/(2π)=50 Hz；相量用有效值+初相。<b>补充 1</b>：\(u=100\sqrt2\sin(314t+78^\circ)\text{ V}\) → U=100 V，f=50 Hz，\(\dot U=100\angle78^\circ\text{ V}\)。</p><figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C9T7b50nYoEOPbxdQPjcLXpHnof" alt="补充1表达式"></figure></div></details></div>
+  <div class="q"><p><span class="qn">2.</span>图 2-1 电路换路前已稳态，t=0 时 S 断开，则 \(u_C(0_+)\)=____，\(i_1(0_+)\)=____。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WyHCbu8gtowFEZxGNHlcSNTXnFd" alt="图2-1"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：4 V；1 A</p><p>换路前 S 闭合分压：uC(0−)=6×4/(2+4)=4 V；换路定则 uC(0+)=4 V；S 断开后 i1(0+)=(6−4)/2=1 A。<b>补充 2</b>（10 V、R1=R2=5 Ω）：uC(0+)=5 V，i2(0+)=0 A。分步见 <a href="#ch2">模块 2</a>。</p><figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NkdfbehAFozgCVx1CmTcT4AknSf" alt="补充2图"></figure></div></details></div>
+  <div class="q"><p><span class="qn">3.</span>单相照明变压器 22 kV·A、3300 V/220 V，变比 K=____，副边额定电流 I2N=____。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：15；100 A</p><p>K=3300/220=15；I2N=22000/220=100 A。</p></div></details></div>
+  <div class="q"><p><span class="qn">4.</span>铭牌 PN=4 kW、UN=380 V、IN=8.8 A、nN=1440 r/min、cosφ=0.84、fN=50 Hz：极对数 p=____，额定转差率 sN=____，额定转矩 TN=____。</p>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：2；0.04；≈26.5 N·m</p><p>n0=1500→p=2；s=(1500−1440)/1500=0.04；T=9550×4/1440≈26.5 N·m。<b>补充 3</b>（Y123S-4、3 kW、1450 r/min）：p=2，s≈0.03，T≈19.76 N·m。</p><figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GmNRbl1Qtomp8exQ4qxcwRpTnQc" alt="补充3铭牌"></figure></div></details></div>
+
+  <h3>四、计算题（4×8=32 分）</h3>
+  <div class="q"><p><span class="qn">1.</span>图 4-1：Us=6 V、Is=3 A、R1=R2=2 Ω，用叠加定理求 Iab。（补充 4：图 4-1b 参考方向下求 I2。）</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JZlkbLQS5okeAsx8BbWcdFN4nJh" alt="图4-1"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：Iab=3 A；补充 4 I2=0 A</p><p>Is 单独（Us 短路）：Iab1=2/(2+2)×3=1.5 A；Us 单独（Is 开路）：Iab2=6/4=1.5 A；合计 3 A。补充 4 中两分量方向相反：−1.5+1.5=0 A。完整分步与分电路图见 <a href="#ch1">模块 1</a>。</p></div></details></div>
+  <div class="q"><p><span class="qn">2.</span>图 4-2 RLC 串联：R=5 Ω、XL=10 Ω、XC=5 Ω，\(\dot U_R=10\sqrt2\angle{-45^\circ}\text{ V}\)。求 \(\dot I\)、\(\dot U\)、cosφ、Q。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tknwbk4HpoLT3GxQ5TycWBLlnce" alt="图4-2"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：İ=2√2∠−45° A；U̇=20∠0° V；cosφ=0.707；Q=40 var</p><p>İ=U̇R/R；Z=5+j5=5√2∠45°；U̇=İZ=20∠0°；Q=UIsinφ=20×2√2×0.707=40 var（P=40 W）。相量图与三角形见 <a href="#ch3">模块 3</a>。</p></div></details></div>
+  <div class="q"><p><span class="qn">3.</span>图 4-3 对称 Y 接带中性线：Ul=380 V，ZA=ZB=ZC=10∠60° Ω。求相电压、线电流、中性线电流、三相有功功率。</p>
+    <figure class="fig small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BWlRb3MKgoSjhQxHPS5cTsDKnFf" alt="图4-3"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：Up=220 V；Il=Ip=22 A；IN=0；P≈7240 W</p><p>Up=380/√3=220 V；I=220/10=22 A；对称→中性线电流 0；P=√3×380×22×cos60°≈7240 W。见 <a href="#ch4">模块 4</a>。</p></div></details></div>
+  <div class="q"><p><span class="qn">4.</span>图 4-4：Us=20 V、R1=3 kΩ、R2=2 kΩ、C=1 μF，S 原断开已稳态，t=0 闭合 S。用三要素法求 uC(t)。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GFyDbGxBXoBz1sxWHkac9DRnnLd" alt="图4-4"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：uC(t)=20e^(−500t) V</p><p>uC(0+)=20 V；uC(∞)=0；τ=R2C=2 ms；代入三要素公式得 20e^(−500t) V（零输入响应）。波形见 <a href="#ch2">模块 2</a>。</p></div></details></div>
+
+  <h3>五、实验题（4+6=10 分）</h3>
+  <div class="q"><p><span class="qn">1.</span>叠加原理实验板（图 5-1）：6 V 源使 UFE=6 V、12 V 源使 UBC=12 V、电压表测 UAD，画出连线。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IBMsb8FQQonV6MxKCgcctni4n6f" alt="图5-1"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：6 根线</p><p>6 V：+→F、−→E；12 V：+→B、−→C；电压表：+→A、−→D。下标顺序=表笔顺序。</p><figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QejFbSBekovZEAxo552cpL9gnve" alt="实验1答案"></figure></div></details></div>
+  <div class="q"><p><span class="qn">2.</span>日光灯电路（图 5-2）：(1) 完成功率表接线；(2) 判断「I=IL+IC=350 mA 代数相加」是否正确并说明理由。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NnT5b1TfPolDPDxdt2Vc72zfnFh" alt="图5-2"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：(1) 电流线圈串火线、电压线圈并负载，* 端同侧；(2) 不对</p><p>IL 滞后、IC 超前 90°，相位不同必须相量相加 İ=İL+İC；不能直加；仅 φ=0（IL 与 U 同相）时 IL 与 IC 正交才有 I=√(IL²+IC²)，φ=90° 时反相 I=|IL−IC|。</p><figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SY6sbJn8woiEi6xgsEVcUdoKnw5" alt="实验2答案"></figure></div></details></div>
+
+  <h3>六、分析设计题（8 分）</h3>
+  <div class="q"><p><span class="qn">1.</span>主电路如图 6-1。设计控制电路：SB1 起动 M1；SB2 起动 M2 后 M1 自动停；SB 总停；具备过载与短路保护。指出保护器件。</p>
+    <figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CytqbP41joRckexKncNci87enhe" alt="图6-1"></figure>
+    <details class="ans"><summary>查看答案与解析</summary><div class="inner"><p class="ansline">答案：见下图；过载=FR1/FR2，短路=FU1/FU2</p><p>SB1 并 KM1 自锁后串 KM2 常闭再串 KM1 线圈、FR1 常闭；SB2 并 KM2 自锁串 KM2 线圈、FR2 常闭；干路 FU2+SB 总停。KM2 常闭实现「M2 起动→M1 自停」。设计思路见 <a href="#ch7">模块 7</a>。</p><figure class="fig mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ne9TbGwuyoTWSUx5a9tc8MbWnRe" alt="控制电路答案"></figure></div></details></div>
+</section>
+
+<!-- ===== 视图：原卷扫描 ===== -->
+<section class="view" id="v-scan">
+  <p class="crumb"><a href="#home">首页</a> / 原卷扫描</p>
+  <h2>原卷与官方答案扫描</h2>
+  <p class="lead">试卷 6 页 + 参考答案 3 页，与逐题自测版对照使用。图片可点击放大（浏览器自带缩放）。</p>
+  <h3>试卷（2025 年 5 月复习资料）</h3>
+  <div class="scan">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xfm5bhZoZorsDjxBOemcfBNVnSO" alt="试卷第1页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QnKqba8XQoHDZ6x4By0cpECXn1b" alt="试卷第2页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IKVdb9Tc6o3SibxF5Oqcbf6Xn5b" alt="试卷第3页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DKrebVnXxoMvLbxMGkUcDcA7nCd" alt="试卷第4页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W20db7p7UoE6TjxVg6ycLIvjnbe" alt="试卷第5页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LegIbmcdUo3wRzxNXAwcNMUCnjf" alt="试卷第6页">
+  </div>
+  <h3>官方参考答案</h3>
+  <div class="scan">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TrtfboHTWofcL5xn7osclK3Unab" alt="答案第1页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LdZEbk1CPo9Sx8xN9Mfc8EHcnqB" alt="答案第2页">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C2YxbTzasoYNKZxrY0qcnOEnnUf" alt="答案第3页">
+  </div>
+</section>
+
+</main>
+<footer>电工技术期末复习站 · 章节对齐版：主体按课程 App 第 1~4 章组织，考试附录覆盖复习卷其余必考点 · 依据 2025 年 5 月复习资料与官方参考答案整理 · 教学示意图为本站绘制</footer>
+<script>
+(function(){
+  var views=['home','ch1','ch2','ch3','ch4','appx','exam','scan'];
+  function show(v){
+    if(views.indexOf(v)<0) v='home';
+    views.forEach(function(k){
+      var el=document.getElementById('v-'+k);
+      if(el) el.classList.toggle('on', k===v);
+    });
+    var links=document.querySelectorAll('#nav a');
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-v')===v); });
+    window.scrollTo(0,0);
+    if(window.renderMathInElement){
+      renderMathInElement(document.getElementById('v-'+v),{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+    }
+  }
+  function route(){ show((location.hash||'#home').slice(1)); }
+  window.addEventListener('hashchange',route);
+  window.addEventListener('load',function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});
+    }
+    route();
+  });
+  route();
+})();
+</script>
+</body>
+</html>
